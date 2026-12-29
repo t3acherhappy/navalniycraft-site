@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NavalniyCraft — политический Minecraft-сервер</title>
+    <meta name="description" content="Политический Minecraft-сервер: обычное выживание с ≈120 модами (часть — кастомные), свободные страны, парламент и законы. Мир 8 000 × 8 000, нефть по биомам, заводы и Create. Заявки — в Discord. IP: play.navalniycraft.ru." />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta property="og:title" content="NavalniyCraft — политический Minecraft-сервер" />
+    <meta property="og:description" content="Обычное выживание с ≈120 модами, часть — кастомные, свободные страны, парламент и законы. Мир 8 000 × 8 000, нефть по биомам, заводы и Create. Твой флаг. Твой куб. Твой мир. Заявки — в Discord." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/config.js" defer></script>
+    <script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- Иконки -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4L12 2.8Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></symbol>
+    <symbol id="i-ballot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13h17v6.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V13Z"/><path d="M8 3h8v10H8z"/><path d="m10.2 7.7 1.4 1.4 2.5-2.8M8 13h8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 5h13.5l-2.7 4 2.7 4H5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.7 9.5H5.2L3.5 8.5Z"/><path d="M5.5 20h13"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10h14"/><path d="M5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 17.5h16M3 20.5h18"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l4 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.5 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="m8.8 12.1 2.2 2.2 4.3-4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.2 3.8 6 7 6 10.6a6 6 0 0 1-12 0c0-3.6 2.8-6.8 6-10.6Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.8"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4.5 4.6 4.5 9a4.5 4.5 0 0 1-9 0c0-1.7.7-3 1.6-4.2.3 1.4 1 2.2 1.9 2.6C11 8 11.2 5.4 12 3Z"/><path d="M12 17.5c-1.2 0-2-.8-2-1.8 0-1.1.9-1.7 2-2.7 1.1 1 2 1.6 2 2.7 0 1-.8 1.8-2 1.8Z"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l5 3V9l5 3V9l6 3.5V20H3Z"/><path d="M7 16h2M12 16h2M17 16h.01"/><path d="M7 9V4.5h3V9"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3.5" width="13" height="13.5" rx="3.5"/><path d="M5.5 10.5h13M9 20l1.5-3M15 20l-1.5-3"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><path d="M12 6.5v2"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-mug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5h10V17a3.5 3.5 0 0 1-3.5 3.5h-3A3.5 3.5 0 0 1 6 17V8.5Z"/><path d="M16 10.5h1.2a2.6 2.6 0 0 1 0 5.2H16"/><path d="M9 5.5c0-1 .8-1 .8-2M12.4 5c0-1 .8-1 .8-2"/><path d="M6 12h10"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-doodle-arrow" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c8-9 17-10 23-3 3 4-1 8-6 6-4-2 1-9 11-8 5 .4 9 2 13 4"/><path d="m39 8 6 5-8 4"/></symbol>
+</svg>
+
+<!-- Шапка -->
+<header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="NavalniyCraft — наверх">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3" width="3" height="18"/><rect x="7.5" y="4" width="12" height="4.2"/><rect x="7.5" y="8.2" width="9" height="4.2"/><rect x="7.5" y="12.4" width="12" height="4.2"/></svg>
+            </span>
+            <span class="brand__text">
+                <span class="brand__name" data-server="name">NavalniyCraft</span>
+                <span class="brand__sub">свободный мир</span>
+            </span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="#about">Манифест</a>
+            <a class="nav__link" href="#power">Страны</a>
+            <a class="nav__link" href="#world">Мир</a>
+            <a class="nav__link" href="#join">Как попасть</a>
+            <a class="nav__link" href="#faq">Вопросы</a>
+        </nav>
+
+        <div class="header__actions">
+            <button class="ip-chip" type="button" data-copy-ip aria-label="Скопировать IP сервера" title="Скопировать IP">
+                <span class="ip-chip__dot" aria-hidden="true"></span>
+                <span class="ip-chip__text" data-server="address">play.navalniycraft.ru</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+            </button>
+            <a class="btn btn--primary btn--sm header__cta" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+                Заявка в Discord
+                <svg class="icon icon--sm icon--arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <button class="burger" id="navToggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="Открыть меню">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-nav" id="mobileNav" hidden>
+    <nav class="mobile-nav__list" aria-label="Мобильная навигация">
+        <a href="#about"><span>01</span>Манифест</a>
+        <a href="#power"><span>02</span>Страны</a>
+        <a href="#world"><span>03</span>Мир</a>
+        <a href="#join"><span>04</span>Как попасть</a>
+        <a href="#faq"><span>05</span>Вопросы</a>
+    </nav>
+    <div class="mobile-nav__foot">
+        <button class="mobile-nav__ip" type="button" data-copy-ip aria-label="Скопировать IP сервера">
+            <span data-server="address">play.navalniycraft.ru</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+        </button>
+        <a class="btn btn--primary btn--lg btn--block" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+            Подать заявку в Discord
+            <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+    </div>
+</div>
+
+<main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="container hero__grid">
+            <div class="hero__copy">
+                <p class="hero__kicker">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    Политический Minecraft-сервер
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span data-server="launchNote">Скоро открытие</span>
+                </p>
+
+                <h1 class="hero__title">
+                    <span class="hero__line">Твой флаг.</span>
+                    <span class="hero__line hero__line--accent">Твой куб.</span>
+                    <span class="hero__line hero__line--outline">Твой мир.</span>
+                </h1>
+
+                <p class="hero__lead">
+                    Политический Minecraft-сервер, где обычное выживание встречается со свободой: основывай страну,
+                    расширяй границы и договаривайся с соседями. Один общий мир на <span class="nowrap">8 000 × 8 000</span> блоков,
+                    <span data-server="modsLabel">≈120</span> модов (часть — кастомные) — и никаких выборов.
+                </p>
+
+                <div class="hero__actions">
+                    <a class="btn btn--primary btn--lg" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+                        Подать заявку в Discord
+                        <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+                    <a class="btn btn--ghost btn--lg" href="#about">
+                        Как всё устроено
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                    </a>
+                </div>
+
+                <p class="hero__note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                    <span>Анкеты принимаем только в Discord — там же сборка, новости и приём в игру.</span>
+                </p>
+            </div>
+
+            <div class="hero__visual">
+                <div class="hero__stage">
+                    <div class="hero__sun" aria-hidden="true"></div>
+
+                    <svg class="voxel voxel--a" viewBox="0 0 64 68" aria-hidden="true">
+                        <polygon points="32 2 60 17 32 32 4 17" fill="#e2ff72"/>
+                        <polygon points="4 17 32 32 32 66 4 51" fill="#b2d532"/>
+                        <polygon points="60 17 32 32 32 66 60 51" fill="#8bae1c"/>
+                        <polygon points="13 17 20 13 27 17 20 21" fill="#f1ffab" opacity=".75"/>
+                        <rect x="10" y="32" width="5" height="5" fill="#8bae1c" opacity=".7"/>
+                        <rect x="21" y="43" width="4" height="4" fill="#e2ff72" opacity=".55"/>
+                        <rect x="40" y="34" width="5" height="5" fill="#67840f" opacity=".6"/>
+                    </svg>
+
+                    <svg class="voxel voxel--b" viewBox="0 0 64 68" aria-hidden="true">
+                        <polygon points="32 2 60 17 32 32 4 17" fill="#ff9566"/>
+                        <polygon points="4 17 32 32 32 66 4 51" fill="#ff5a36"/>
+                        <polygon points="60 17 32 32 32 66 60 51" fill="#cf3818"/>
+                        <polygon points="13 17 20 13 27 17 20 21" fill="#ffc2a6" opacity=".6"/>
+                        <rect x="10" y="33" width="5" height="5" fill="#cf3818" opacity=".7"/>
+                        <rect x="39" y="42" width="4" height="4" fill="#ff9566" opacity=".6"/>
+                    </svg>
+
+                    <span class="sticker sticker--mods" aria-hidden="true"><strong data-server="modsLabel">≈120</strong> модов</span>
+
+                    <article class="pass" aria-label="Пропуск на сервер NavalniyCraft">
+                        <div class="pass__top">
+                            <div>
+                                <span class="pass__eyebrow">Пропуск на сервер</span>
+                                <strong class="pass__brand" data-server="name">NavalniyCraft</strong>
+                            </div>
+                            <span class="pass__no">№ 001</span>
+                        </div>
+
+                        <div class="pass__meta">
+                            <span class="status"><span class="status__dot" aria-hidden="true"></span><span data-server="statusLabel">В разработке</span></span>
+                            <span class="pass__mode" data-server="modes">Обычное выживание с модами</span>
+                        </div>
+
+                        <div class="pass__ip">
+                            <div class="pass__ip-head">
+                                <span>IP для входа</span>
+                                <span data-server="edition">Java Edition</span>
+                            </div>
+                            <div class="pass__ip-row">
+                                <code data-server="address">play.navalniycraft.ru</code>
+                                <button class="copy-btn" type="button" data-copy-ip aria-label="Скопировать IP сервера" title="Скопировать IP">
+                                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                                    <svg class="icon icon--done" aria-hidden="true"><use href="#i-check"></use></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <dl class="pass__stats">
+                            <div class="pass-stat">
+                                <dt>Модов в сборке</dt>
+                                <dd class="pass-stat__accent" data-server="modsLabel">≈120</dd>
+                            </div>
+                            <div class="pass-stat">
+                                <dt>Версия Minecraft</dt>
+                                <dd data-server="version">1.21.1</dd>
+                            </div>
+                        </dl>
+
+                        <div class="pass__progress">
+                            <div class="pass__progress-head">
+                                <span>Готовность сборки</span>
+                                <strong data-progress-label>65%</strong>
+                            </div>
+                            <div class="progress" data-progress-track role="progressbar" aria-label="Готовность сборки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                                <span data-progress-bar style="width: 65%"></span>
+                            </div>
+                        </div>
+
+                        <div class="pass__foot">
+                            <span class="pass__barcode" aria-hidden="true"></span>
+                            <span class="pass__foot-text">Заявки — в Discord <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                        </div>
+                    </article>
+
+                    <a class="stamp" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer" aria-label="Подать заявку в Discord">
+                        <svg class="stamp__ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <defs>
+                                <path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+                            </defs>
+                            <text><textPath href="#stampPath" startOffset="0">ЗАЯВКИ В DISCORD • ЗАЯВКИ В DISCORD • </textPath></text>
+                        </svg>
+                        <svg class="icon stamp__icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+
+                    <span class="hand hand--hero" aria-hidden="true">твой пропуск в свободный мир</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="ticker" aria-label="Повестка дня">
+        <div class="ticker__track">
+            <div class="ticker__group">
+                <span class="ticker__item">Свободные страны открывают границы</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+                <span class="ticker__item">Заседание парламента</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+                <span class="ticker__item"><span data-server="modsLabel">≈120</span> модов, часть — кастомные</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+                <span class="ticker__item">В Аду делят незеритовые жилы</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+                <span class="ticker__item">Дипломаты заключают союзы</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+                <span class="ticker__item ticker__item--strong">Заявки — в Discord</span>
+                <span class="ticker__star" aria-hidden="true">✦</span>
+            </div>
+            <div class="ticker__group" aria-hidden="true">
+                <span class="ticker__item">Свободные страны открывают границы</span>
+                <span class="ticker__star">✦</span>
+                <span class="ticker__item">Заседание парламента</span>
+                <span class="ticker__star">✦</span>
+                <span class="ticker__item"><span data-server="modsLabel">≈120</span> модов, часть — кастомные</span>
+                <span class="ticker__star">✦</span>
+                <span class="ticker__item">В Аду делят незеритовые жилы</span>
+                <span class="ticker__star">✦</span>
+                <span class="ticker__item">Дипломаты заключают союзы</span>
+                <span class="ticker__star">✦</span>
+                <span class="ticker__item ticker__item--strong">Заявки — в Discord</span>
+                <span class="ticker__star">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Манифест -->
+    <section class="manifesto section" id="about">
+        <div class="container">
+            <div class="manifesto__grid">
+                <div class="manifesto__intro">
+                    <span class="kicker reveal"><span class="kicker__num">01</span> Манифест</span>
+                    <h2 class="h2 reveal" style="--delay: .05s">
+                        Обычное<br />
+                        выживание.<br />
+                        <span class="text-gradient">Необычная</span><br />
+                        политика.
+                    </h2>
+                    <p class="lead reveal" style="--delay: .1s">
+                        NavalniyCraft — политический Minecraft-сервер. В основе — спокойное выживание и сборка из
+                        <span data-server="modsLabel">≈120</span> модов, часть из них — кастомные. А сверху — свободный
+                        мир: основывай страну, расширяй границы и договаривайся с соседями.
+                    </p>
+                    <p class="hand hand--manifesto reveal" style="--delay: .15s">
+                        <span>политика — по желанию,<br />выживание — обязательно</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-doodle-arrow"></use></svg>
+                    </p>
+                </div>
+
+                <ol class="pillars">
+                    <li class="pillar reveal">
+                        <div class="pillar__aside">
+                            <span class="pillar__num">01</span>
+                            <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-cube"></use></svg></span>
+                        </div>
+                        <div class="pillar__body">
+                            <h3>Мир, который хочется исследовать</h3>
+                            <p>
+                                Знакомое выживание без лишней суеты: исследуй, строй, торгуй и развивай базу. Сборка из
+                                <span data-server="modsLabel">≈120</span> модов, часть — кастомные, делает мир глубже, но не
+                                превращает игру в работу.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="pillar reveal" style="--delay: .08s">
+                        <div class="pillar__aside">
+                            <span class="pillar__num">02</span>
+                            <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
+                        </div>
+                        <div class="pillar__body">
+                            <h3>Политика, которая реально влияет</h3>
+                            <p>
+                                Страны, границы, союзы, парламент и общие законы. Решения игроков меняют правила для всех:
+                                стройки, границы, торговля и всё, до чего договорятся соседи.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="pillar reveal" style="--delay: .16s">
+                        <div class="pillar__aside">
+                            <span class="pillar__num">03</span>
+                            <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"></use></svg></span>
+                        </div>
+                        <div class="pillar__body">
+                            <h3>Твоя страна — твои правила</h3>
+                            <p>
+                                Хочешь — основывай страну, выступай в парламенте и пиши общие законы. Хочешь — просто строй
+                                ферму в тайге. Политика здесь — возможность, а не обязанность.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как устроен мир -->
+    <section class="power section" id="power">
+        <div class="container">
+            <header class="section-head">
+                <div class="section-head__main">
+                    <span class="kicker reveal"><span class="kicker__num">02</span> Политика</span>
+                    <h2 class="h2 reveal" style="--delay: .05s">Как устроен <span class="marker">мир</span></h2>
+                </div>
+                <div class="section-head__aside reveal" style="--delay: .1s">
+                    <p>
+                        Четыре кита свободного мира: своя страна, общий парламент, дипломатия и законы.
+                        Никаких выборов и партий — только договорённости игроков.
+                    </p>
+                    <p class="hand hand--power">никаких реальных политиков — только кубы</p>
+                </div>
+            </header>
+
+            <div class="power-grid">
+                <article class="power-card power-card--countries reveal">
+                    <span class="power-card__watermark" aria-hidden="true"><svg><use href="#i-crown"></use></svg></span>
+                    <div class="power-card__top">
+                        <span class="power-card__tag">01 / свободные земли</span>
+                        <span class="power-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-crown"></use></svg></span>
+                    </div>
+                    <h3 class="power-card__title">Страны</h3>
+                    <p class="power-card__text">
+                        Сервер свободный: заходи и сразу основывай свою страну. Придумай название, выбери столицу,
+                        обозначь границы — и живи по собственным правилам.
+                    </p>
+                    <ul class="power-card__list">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Название, флаг и столица</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Свои границы и порядки</li>
+                    </ul>
+                    <p class="power-card__quote">«Придумал название —<br />основал страну».</p>
+                </article>
+
+                <article class="power-card power-card--parliament reveal" style="--delay: .08s">
+                    <div class="power-card__content">
+                        <div class="power-card__top">
+                            <span class="power-card__tag">02 / общий совет</span>
+                            <span class="power-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-bank"></use></svg></span>
+                        </div>
+                        <h3 class="power-card__title">Парламент</h3>
+                        <p class="power-card__text">
+                            Площадка, где представители стран собираются вместе: обсуждают общие правила, спорные границы
+                            и совместные стройки, а ещё любят красивые речи с трибуны.
+                        </p>
+                        <ul class="chips">
+                            <li>Общие законы</li>
+                            <li>Договорённости</li>
+                            <li>Дебаты</li>
+                        </ul>
+                    </div>
+                    <div class="hemicycle" aria-hidden="true">
+                        <svg viewBox="0 0 320 176">
+                            <circle class="s-red" cx="123.5" cy="141.5" r="7"/><circle class="s-red" cx="131.2" cy="127.2" r="7"/><circle class="s-red" cx="144.1" cy="117.5" r="7"/><circle class="s-red" cx="160" cy="114" r="7"/><circle class="s-ink" cx="175.9" cy="117.5" r="7"/><circle class="s-ink" cx="188.8" cy="127.2" r="7"/><circle class="s-ink" cx="196.5" cy="141.5" r="7"/>
+                            <circle class="s-red" cx="98.5" cy="134.4" r="7"/><circle class="s-red" cx="107.3" cy="115.8" r="7"/><circle class="s-red" cx="121.5" cy="100.9" r="7"/><circle class="s-ink" cx="139.7" cy="91.3" r="7"/><circle class="s-ink" cx="160" cy="88" r="7"/><circle class="s-ink" cx="180.3" cy="91.3" r="7"/><circle class="s-yellow" cx="198.5" cy="100.9" r="7"/><circle class="s-yellow" cx="212.7" cy="115.8" r="7"/><circle class="s-paper" cx="221.5" cy="134.4" r="7"/>
+                            <circle class="s-red" cx="73.5" cy="127.2" r="7"/><circle class="s-red" cx="82.7" cy="105.9" r="7"/><circle class="s-red" cx="97" cy="87.7" r="7"/><circle class="s-red" cx="115.5" cy="73.7" r="7"/><circle class="s-ink" cx="137" cy="65" r="7"/><circle class="s-ink" cx="160" cy="62" r="7"/><circle class="s-ink" cx="183" cy="65" r="7"/><circle class="s-yellow" cx="204.5" cy="73.7" r="7"/><circle class="s-yellow" cx="223" cy="87.7" r="7"/><circle class="s-paper" cx="237.3" cy="105.9" r="7"/><circle class="s-red" cx="246.5" cy="127.2" r="7"/>
+                            <circle class="s-red" cx="48.5" cy="120" r="7"/><circle class="s-red" cx="57.9" cy="96.9" r="7"/><circle class="s-red" cx="72" cy="76.4" r="7"/><circle class="s-red" cx="90.2" cy="59.4" r="7"/><circle class="s-ink" cx="111.6" cy="46.6" r="7"/><circle class="s-ink" cx="135.2" cy="38.7" r="7"/><circle class="s-ink" cx="160" cy="36" r="7"/><circle class="s-yellow" cx="184.8" cy="38.7" r="7"/><circle class="s-yellow" cx="208.4" cy="46.6" r="7"/><circle class="s-paper" cx="229.8" cy="59.4" r="7"/><circle class="s-red" cx="248" cy="76.4" r="7"/><circle class="s-red" cx="262.1" cy="96.9" r="7"/><circle class="s-red" cx="271.5" cy="120" r="7"/>
+                            <path class="hemicycle__floor" d="M44 164h232"/>
+                        </svg>
+                        <div class="hemicycle__caption"><span>Парламент</span><span>зал заседаний</span></div>
+                    </div>
+                </article>
+
+                <article class="power-card power-card--diplomacy reveal" style="--delay: .14s">
+                    <div class="power-card__top">
+                        <span class="power-card__tag">03 / отношения</span>
+                        <span class="power-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
+                    </div>
+                    <h3 class="power-card__title">Дипломатия</h3>
+                    <p class="power-card__text">
+                        Соседи — это навсегда: заключай союзы, открывай торговые пути, договаривайся о границах или спорь
+                        за ресурсы. Всё решается в игре и на переговорах.
+                    </p>
+                    <ul class="chips">
+                        <li>Союзы</li>
+                        <li>Торговля</li>
+                        <li>Границы</li>
+                    </ul>
+                </article>
+
+                <article class="power-card power-card--laws reveal" style="--delay: .18s">
+                    <div class="power-card__top">
+                        <span class="power-card__tag">04 / общие правила</span>
+                        <span class="power-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-ballot"></use></svg></span>
+                    </div>
+                    <h3 class="power-card__title">Законы</h3>
+                    <p class="power-card__text">
+                        Законы, о которых договорились страны, действуют на весь сервер: стройки, торговля, границы.
+                        А внутри своей страны порядки устанавливаешь ты.
+                    </p>
+                    <ul class="chips">
+                        <li>Стройки</li>
+                        <li>Торговля</li>
+                        <li>Границы</li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="power__note reveal">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <span><strong>Важно:</strong> правила сервера выше любых законов и решений стран или парламента. Политика — часть игры, а не повод их нарушать.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Мир и ресурсы -->
+    <section class="world section" id="world">
+        <div class="container">
+            <header class="section-head">
+                <div class="section-head__main">
+                    <span class="kicker reveal"><span class="kicker__num">03</span> Мир и ресурсы</span>
+                    <h2 class="h2 reveal" style="--delay: .05s">Мир, который<br /><span class="marker">не поделить</span></h2>
+                </div>
+                <div class="section-head__aside reveal" style="--delay: .1s">
+                    <p>
+                        У мира есть границы, а ресурсы разбросаны по биомам: нефть — не везде, незерит — на вес золота,
+                        вода в пустыне — роскошь. Дальше — дипломатия, торговля или война.
+                    </p>
+                    <p class="hand hand--world">континенты, проливы и нефть — как в жизни</p>
+                </div>
+            </header>
+
+            <div class="world-grid">
+                <article class="world-card world-card--map reveal">
+                    <div class="world-card__copy">
+                        <div class="world-card__top">
+                            <span class="world-card__tag">01 / карта мира</span>
+                            <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>
+                        </div>
+                        <h3 class="world-card__title">Карта мира</h3>
+                        <p class="world-card__text">
+                            Верхний мир — <span class="nowrap">8 000 × 8 000</span> блоков, и Ад такой же:
+                            <span class="nowrap">8 000 × 8 000</span> в масштабе 1:1. Генерация собирает континенты и
+                            проливы: мир похож на настоящую планету, и места под солнцем хватит не всем.
+                        </p>
+                        <ul class="chips">
+                            <li>Континенты и проливы</li>
+                            <li>Карта мира — на сайте</li>
+                            <li>Энд отключён</li>
+                        </ul>
+                    </div>
+
+                    <div class="world-map" aria-hidden="true">
+                        <div class="world-map__panel world-map__panel--overworld">
+                            <svg viewBox="0 0 200 200">
+                                <defs>
+                                    <pattern id="wmGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                                        <path d="M25 0H0V25" fill="none" stroke="rgba(242,239,233,.09)" stroke-width="1"/>
+                                    </pattern>
+                                </defs>
+                                <rect x="1" y="1" width="198" height="198" rx="18" fill="#141414" stroke="rgba(242,239,233,.16)" stroke-width="1.5"/>
+                                <rect x="1" y="1" width="198" height="198" rx="18" fill="url(#wmGrid)"/>
+                                <path d="M38 62c18-18 46-22 64-12 12 7 12 22 24 28 15 8 32 2 42 12 9 9 6 24-5 31-14 9-28 1-42 9-15 9-18 30-36 34-17 4-31-8-35-25-4-15 6-24 2-40-3-15-20-23-14-37Z" fill="rgba(217,255,75,.14)" stroke="#d9ff4b" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M142 26c15-3 29 4 34 14 4 9-2 18-11 20-11 2-20-5-27-12-7-8-7-18 4-22Z" fill="rgba(255,90,54,.22)" stroke="#ff5a36" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M60 154c9-5 20-2 24 7 3 7-2 14-11 16-11 2-20-5-20-12 0-5 2-8 7-11Z" fill="rgba(255,90,54,.22)" stroke="#ff5a36" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="90" cy="86" r="5" fill="#ff5a36"/>
+                                <circle cx="90" cy="86" r="10" fill="none" stroke="rgba(255,90,54,.5)" stroke-width="1.5"/>
+                                <circle cx="122" cy="122" r="4" fill="#d9ff4b"/>
+                                <circle cx="60" cy="110" r="3.5" fill="#d9ff4b"/>
+                            </svg>
+                            <div class="world-map__caption"><span>Верхний мир</span><strong>8 000 × 8 000</strong></div>
+                        </div>
+                        <div class="world-map__side">
+                            <div class="world-map__panel world-map__panel--nether">
+                                <svg viewBox="0 0 120 120">
+                                    <rect x="1" y="1" width="118" height="118" rx="14" fill="#1c1310" stroke="rgba(255,90,54,.42)" stroke-width="1.5"/>
+                                    <path d="M1 31h118M1 61h118M1 91h118M31 1v118M61 1v118M91 1v118" fill="none" stroke="rgba(255,90,54,.16)" stroke-width="1"/>
+                                    <path d="M18 22l22 14-6 20 18 16-8 22M40 36l30-8 20 16-14 18 18 22M90 44l18-10M64 88l-20 14" fill="none" stroke="#ff5a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="70" cy="44" r="4" fill="#d9ff4b"/>
+                                </svg>
+                                <div class="world-map__caption"><span>Ад · 1:1</span><strong>8 000 × 8 000</strong></div>
+                            </div>
+                            <div class="world-map__end"><span>Энд</span><strong>отключён</strong></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="world-card world-card--oil reveal" style="--delay: .08s">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">02 / ресурсы</span>
+                        <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-drop"></use></svg></span>
+                    </div>
+                    <h3 class="world-card__title">Нефть и вода</h3>
+                    <p class="world-card__text">
+                        Нефть есть только в горах, тайге, пустынях и саваннах. Зато в пустынях и саваннах почти нет
+                        воды — за неё тоже придётся бороться.
+                    </p>
+                    <ul class="chips">
+                        <li>Горы</li>
+                        <li>Тайга</li>
+                        <li>Пустыни</li>
+                        <li>Саванны</li>
+                    </ul>
+                    <p class="world-card__quote">«География — это судьба».</p>
+                </article>
+
+                <article class="world-card world-card--create reveal">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">03 / промышленность</span>
+                        <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-factory"></use></svg></span>
+                    </div>
+                    <h3 class="world-card__title">Заводы и Create</h3>
+                    <p class="world-card__text">
+                        Строй заводы, тяни трубы, перерабатывай нефть. Крафты переделаны под сборку: оружие, обвесы и
+                        детали делаются руками или на производстве.
+                    </p>
+                    <ul class="chips">
+                        <li>Заводы</li>
+                        <li>Нефтепереработка</li>
+                        <li>Оружие и обвесы</li>
+                    </ul>
+                </article>
+
+                <article class="world-card world-card--nether reveal" style="--delay: .08s">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">04 / ад</span>
+                        <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-fire"></use></svg></span>
+                    </div>
+                    <h3 class="world-card__title">Незерит</h3>
+                    <p class="world-card__text">
+                        Ад — <span class="nowrap">8 000 × 8 000</span> в масштабе 1:1 с Верхним миром, но незеритовых
+                        жил в нём всё равно мало. На всех не хватит: за незерит придётся договариваться, торговать или
+                        воевать.
+                    </p>
+                    <ul class="chips">
+                        <li>Масштаб 1:1</li>
+                        <li>Мало жил</li>
+                        <li>Спорные территории</li>
+                    </ul>
+                </article>
+
+                <article class="world-card world-card--air reveal" style="--delay: .16s">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">05 / транспорт</span>
+                        <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-train"></use></svg></span>
+                    </div>
+                    <h3 class="world-card__title">Без элитр и шалкеров</h3>
+                    <p class="world-card__text">
+                        Элитры вырезаны, шалкеры не нужны, Энда нет. Дальние перевозки — на поездах, самолётах и
+                        грузовых кораблях Create, там же и хранилища.
+                    </p>
+                    <ul class="chips">
+                        <li>Поезда</li>
+                        <li>Самолёты</li>
+                        <li>Грузовые корабли</li>
+                    </ul>
+                </article>
+
+                <article class="world-card world-card--details reveal">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">06 / детали</span>
+                        <span class="world-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></span>
+                    </div>
+                    <h3 class="world-card__title">Что ещё в мире</h3>
+                    <div class="world-mini">
+                        <div class="world-mini__item">
+                            <span class="world-mini__icon" aria-hidden="true"><svg class="icon"><use href="#i-compass"></use></svg></span>
+                            <h4>Пещеры — только ногами</h4>
+                            <p>Миникарта не показывает пещеры: руду и незерит придётся искать самому.</p>
+                        </div>
+                        <div class="world-mini__item">
+                            <span class="world-mini__icon" aria-hidden="true"><svg class="icon"><use href="#i-signal"></use></svg></span>
+                            <h4>Рации</h4>
+                            <p>Связь на расстоянии, но с радиусом действия: из страны в страну не дозвониться.</p>
+                        </div>
+                        <div class="world-mini__item">
+                            <span class="world-mini__icon" aria-hidden="true"><svg class="icon"><use href="#i-mug"></use></svg></span>
+                            <h4>Алкоголь</h4>
+                            <p>Напитков и рецептов будет много: от простой браги до чего-нибудь посерьёзнее.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="world-card world-card--taxes reveal" style="--delay: .08s">
+                    <div class="world-card__top">
+                        <span class="world-card__tag">07 / экономика</span>
+                    </div>
+                    <p class="world-card__zero" aria-hidden="true">0</p>
+                    <h3 class="world-card__title">Налогов нет</h3>
+                    <p class="world-card__text">
+                        Как таковых налогов нет: никаких автоматических сборов. Экономика и порядки — внутри стран и по
+                        договорённостям игроков.
+                    </p>
+                </article>
+            </div>
+
+            <p class="world__note reveal">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <span><strong>Мир не бесконечный.</strong> Ресурсы, границы и транспорт — это общая игра: чем раньше займёшь место, тем громче твой голос.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Как попасть -->
+    <section class="join section" id="join">
+        <div class="container">
+            <div class="join__panel reveal">
+                <div class="join__grid">
+                    <div class="join__copy">
+                        <span class="kicker"><span class="kicker__num">04</span> Как попасть</span>
+                        <h2 class="h2 join__title">
+                            Заявка —<br />
+                            только в <span class="join__discord-word">Discord</span>
+                        </h2>
+                        <p class="join__lead">
+                            Мы не собираем анкеты на сайте: никаких форм, личных кабинетов и «заявка отправлена».
+                            Вся жизнь мира — в Discord. Там же сборка, новости об открытии и приём в игру.
+                        </p>
+                        <div class="join__actions">
+                            <a class="btn btn--dark btn--lg" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+                                Подать заявку в Discord
+                                <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                            </a>
+                            <button class="btn btn--ghost-dark btn--lg" type="button" data-copy-ip>
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                                Скопировать IP
+                            </button>
+                        </div>
+                        <ul class="join__meta">
+                            <li><strong data-server="modsLabel">≈120</strong> модов, часть — кастомные</li>
+                            <li>Minecraft <strong data-server="version">1.21.1</strong></li>
+                            <li><strong data-server="edition">Java Edition</strong></li>
+                            <li><strong>0 ₽</strong> донат</li>
+                        </ul>
+                        <p class="hand hand--join">заходи, у нас весело</p>
+                    </div>
+
+                    <ol class="steps" aria-label="Порядок вступления">
+                        <li class="step">
+                            <span class="step__num">01</span>
+                            <div class="step__body">
+                                <h3>Заходи в Discord</h3>
+                                <p>Присоединяйся к серверу: там правила, анонсы, сборка и все новости о запуске.</p>
+                            </div>
+                            <span class="step__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">02</span>
+                            <div class="step__body">
+                                <h3>Заполни заявку</h3>
+                                <p>В канале <code>#заявки</code> оставь анкету: ник, возраст, часовой пояс и пару слов о себе.</p>
+                            </div>
+                            <span class="step__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">03</span>
+                            <div class="step__body">
+                                <h3>Получи вайтлист</h3>
+                                <p>После одобрения скачай сборку, вставь IP — и добро пожаловать в игру.</p>
+                            </div>
+                            <span class="step__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Вопросы -->
+    <section class="faq section" id="faq">
+        <div class="container faq__grid">
+            <div class="faq__intro">
+                <span class="kicker reveal"><span class="kicker__num">05</span> Вопросы</span>
+                <h2 class="h2 reveal" style="--delay: .05s">Коротко<br />о главном</h2>
+                <p class="lead reveal" style="--delay: .1s">
+                    Собрали то, что спрашивают чаще всего. Если ответа нет — напиши нам в Discord, там отвечаем быстрее всего.
+                </p>
+                <p class="hand hand--faq reveal" style="--delay: .14s">не нашёл ответ? спроси в Discord →</p>
+                <a class="btn btn--ghost reveal" style="--delay: .18s" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+                    Задать вопрос в Discord
+                </a>
+            </div>
+
+            <div class="faq__list reveal" style="--delay: .08s">
+                <details class="faq-item" open>
+                    <summary>
+                        <span>Это правда политический сервер?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Да. Внутри мира — свободные страны, границы, парламент и общие законы: игроки сами решают,
+                            как обустроить мир. При этом политика не отменяет обычное выживание — можно просто строить,
+                            исследовать и торговать.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>А налоги будут?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Как таковых налогов нет: никаких автоматических сборов и дани. Порядки и экономика — внутри
+                            стран и по договорённостям игроков. Хочешь — договаривайся о торговле и стройках, хочешь —
+                            живи сам по себе.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Что с Эндом, элитрами и шалкерами?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Энда нет, элитры вырезаны, шалкеры не нужны. Дальние перевозки и хранение — на поездах,
+                            самолётах, грузовых кораблях и складах из Create. Мир к этому и располагает: Верхний мир —
+                            <span class="nowrap">8 000 × 8 000</span> блоков, Ад — <span class="nowrap">8 000 × 8 000</span>
+                            в масштабе 1:1, а пещеры на миникарте не показываются.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Нужно ли ставить моды?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Да, для входа нужна наша сборка: <span data-server="modsLabel">≈120</span> модов, часть из них
+                            написана специально под сервер. Нужен Minecraft <span data-server="version">1.21.1</span>
+                            (<span data-server="edition">Java Edition</span>). Ссылка на сборку и короткая инструкция по
+                            установке будут в Discord.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Как подать заявку?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Только через Discord: нажми «Подать заявку в Discord», присоединись к серверу и заполни анкету
+                            в канале <code>#заявки</code>. На сайте нет ни форм, ни личного кабинета — только информация.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Сервер бесплатный?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Полностью. Никакого доната, кейсов и преимуществ за деньги: все игроки в равных условиях,
+                            а влияние зависит только от игры и договорённостей.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Когда откроется сервер?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Сборка ещё готовится, но заявки уже принимаем. Точные даты, тесты и обратный отсчёт — в Discord;
+                            следи за анонсами, чтобы не пропустить старт.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Можно не заниматься политикой?</span>
+                        <span class="faq-item__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-item__a">
+                        <p>
+                            Конечно. Хочешь — основывай страну, выступай в парламенте и пиши общие законы, хочешь — строй
+                            базу вдали от всех. Участвовать в политике или нет — твой выбор.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Подвал -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a class="brand" href="#top" aria-label="NavalniyCraft — наверх">
+                    <span class="brand__mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3" width="3" height="18"/><rect x="7.5" y="4" width="12" height="4.2"/><rect x="7.5" y="8.2" width="9" height="4.2"/><rect x="7.5" y="12.4" width="12" height="4.2"/></svg>
+                    </span>
+                    <span class="brand__text">
+                        <span class="brand__name" data-server="name">NavalniyCraft</span>
+                        <span class="brand__sub">свободный мир</span>
+                    </span>
+                </a>
+                <p>
+                    Политический Minecraft-сервер: обычное выживание с модами, свободные страны, парламент и законы.
+                    Мир <span class="nowrap">8 000 × 8 000</span>, нефть по биомам, заводы и Create. Скоро открытие — заявки уже принимаем в Discord.
+                </p>
+                <a class="footer__discord" href="https://discord.gg/7t4kYtuPXP" data-discord-link target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+                    Discord сообщества
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+            </div>
+
+            <nav class="footer__col" aria-label="Разделы сайта">
+                <h4>Разделы</h4>
+                <a href="#about">Манифест</a>
+                <a href="#power">Как устроен мир</a>
+                <a href="#world">Мир и ресурсы</a>
+                <a href="#join">Как попасть на сервер</a>
+                <a href="#faq">Вопросы и ответы</a>
+            </nav>
+
+            <div class="footer__col">
+                <h4>Сервер</h4>
+                <button class="footer__link-btn" type="button" data-copy-ip aria-label="Скопировать IP сервера">
+                    <span data-server="address">play.navalniycraft.ru</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+                <span class="footer__static">Minecraft <span data-server="version">1.21.1</span> · <span data-server="edition">Java Edition</span></span>
+                <span class="footer__static"><span data-server="modsLabel">≈120</span> модов · <span data-server="modpack">Кастомная сборка</span></span>
+                <span class="footer__static footer__status"><i aria-hidden="true"></i><span data-server="statusLabel">В разработке</span> · <span data-server="launchNote">Скоро открытие</span></span>
+            </div>
+        </div>
+
+        <div class="footer__word" aria-hidden="true">NavalniyCraft</div>
+
+        <div class="footer__bottom">
+            <p>© <span data-year>2026</span> NavalniyCraft. Игровой проект. Вся политика — внутри игры; совпадения с реальностью случайны.</p>
+            <p class="footer__made">Сделано на C# · ASP.NET Core</p>
+        </div>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span id="toastText"></span>
+</div>
+</body>
+</html>
