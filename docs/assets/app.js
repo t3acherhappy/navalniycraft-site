@@ -1,4 +1,4 @@
-/* NavalniyCraft — интерактив одностраничника: без библиотек и сборщиков. */
+/* NAVALNYCRAFT — интерактив одностраничника: без библиотек и сборщиков. */
 (() => {
   'use strict';
 
@@ -35,7 +35,7 @@
     if (state.server && state.server.address) return state.server.address;
     if (CONFIG.ip) return String(CONFIG.ip);
     const node = $('[data-server="address"]');
-    return node ? node.textContent.trim() : 'play.navalniycraft.ru';
+    return node ? node.textContent.trim() : '';
   }
 
   async function copyText(value) {
@@ -165,6 +165,57 @@
       }
     } catch (_) {
       /* Статическая версия без API — оставляем значения из HTML. */
+    }
+  }
+
+  /* ---------- Карта сервера (BlueMap) ---------- */
+
+  function initServerMap() {
+    const widget = document.querySelector('#map .mapapp');
+    if (!widget) return;
+
+    const raw = String(CONFIG.mapUrl || '').trim();
+    if (!raw) return;
+
+    let url;
+    try {
+      url = new URL(raw, window.location.href);
+    } catch (_) {
+      return;
+    }
+    if (!/^https?:$/.test(url.protocol)) return;
+
+    const viewport = widget.querySelector('.mapapp__viewport');
+    if (!viewport) return;
+
+    const frame = doc.createElement('iframe');
+    frame.className = 'mapapp__frame';
+    frame.src = url.href;
+    frame.title = 'Карта мира NAVALNYCRAFT';
+    frame.loading = 'lazy';
+    frame.allowFullscreen = true;
+    frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    viewport.appendChild(frame);
+    viewport.classList.add('is-live');
+
+    const soon = widget.querySelector('.mapapp__soon');
+    if (soon) {
+      soon.innerHTML = '<i aria-hidden="true"></i>Онлайн';
+      soon.classList.add('is-live');
+    }
+
+    const label = widget.querySelector('.mapapp__label-text');
+    if (label) label.textContent = 'Карта мира · онлайн';
+
+    const bar = widget.querySelector('.mapapp__bar');
+    if (bar) {
+      const open = doc.createElement('a');
+      open.className = 'mapapp__open';
+      open.href = url.href;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      open.innerHTML = 'Во весь экран <span aria-hidden="true">↗</span>';
+      bar.appendChild(open);
     }
   }
 
@@ -303,6 +354,7 @@
   /* ---------- Старт ---------- */
 
   bindCopyButtons();
+  initServerMap();
   initMobileNav();
   initHeaderScroll();
   initReveal();

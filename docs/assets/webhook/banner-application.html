@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200, initial-scale=1" />
+    <title>NAVALNYCRAFT — баннер для вебхука заявок</title>
+    <style>
+        @font-face {
+            font-family: "Oswald";
+            font-style: normal;
+            font-weight: 500 700;
+            font-display: block;
+            src: url("../fonts/oswald-cyrillic.woff2") format("woff2");
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+            font-family: "Oswald";
+            font-style: normal;
+            font-weight: 500 700;
+            font-display: block;
+            src: url("../fonts/oswald-latin.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "Golos Text";
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: block;
+            src: url("../fonts/golos-text-cyrillic.woff2") format("woff2");
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+            font-family: "Golos Text";
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: block;
+            src: url("../fonts/golos-text-latin.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "Caveat";
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: block;
+            src: url("../fonts/caveat-cyrillic.woff2") format("woff2");
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+            font-family: "Caveat";
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: block;
+            src: url("../fonts/caveat-latin.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        :root {
+            --bg: #171717;
+            --panel: #1f1f1f;
+            --ink: #151515;
+            --text: #f2efe9;
+            --soft: #cfcac1;
+            --muted: #a6a29a;
+            --accent: #ff5a36;
+            --lime: #d9ff4b;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            width: 1200px;
+            height: 630px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            position: relative;
+            background:
+                radial-gradient(circle at 86% 24%, rgba(255, 90, 54, 0.32) 0%, rgba(255, 90, 54, 0.08) 30%, transparent 56%),
+                radial-gradient(circle at 8% 108%, rgba(217, 255, 75, 0.1) 0%, transparent 42%),
+                var(--bg);
+            color: var(--text);
+            font-family: "Golos Text", Arial, sans-serif;
+        }
+
+        .grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(242, 239, 233, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(242, 239, 233, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 92%);
+            mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 92%);
+        }
+
+        .grain {
+            position: absolute;
+            inset: 0;
+            opacity: 0.16;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+        }
+
+        .frame {
+            position: absolute;
+            inset: 0;
+            padding: 38px 54px 36px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* шапка */
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand__mark {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--accent);
+            color: var(--ink);
+            box-shadow: 0 10px 28px rgba(255, 90, 54, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .brand__mark svg { width: 27px; height: 27px; }
+
+        .brand__name {
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .brand__sub {
+            margin-top: 5px;
+            color: var(--muted);
+            font-family: "Golos Text", Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .top__pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            border: 1px solid rgba(217, 255, 75, 0.34);
+            border-radius: 999px;
+            background: rgba(217, 255, 75, 0.1);
+            color: var(--text);
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            line-height: 1;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .top__pill i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 0 4px rgba(217, 255, 75, 0.18);
+        }
+
+        .top__pill em {
+            color: var(--lime);
+            font-style: normal;
+        }
+
+        /* основной контент */
+        .main {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex: 1;
+            padding-top: 14px;
+        }
+
+        .copy {
+            position: relative;
+            z-index: 2;
+            width: 700px;
+            flex-shrink: 0;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding: 8px 16px;
+            border: 1px solid rgba(242, 239, 233, 0.16);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--soft);
+            font-family: "Golos Text", Arial, sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .kicker b { color: var(--accent); }
+        .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+
+        h1 {
+            margin: 0 0 18px;
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 128px;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            line-height: 0.88;
+            text-transform: uppercase;
+        }
+
+        h1 span { display: block; }
+
+        h1 .line-2 {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 0 0.1em 0.02em;
+            background: var(--lime);
+            color: var(--ink);
+            transform: rotate(-1.1deg);
+            transform-origin: left center;
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.28);
+        }
+
+        .lead {
+            max-width: 610px;
+            margin: 0 0 16px;
+            color: var(--soft);
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .lead strong { color: var(--text); }
+        .lead code {
+            padding: 1px 7px 2px;
+            border-radius: 6px;
+            background: rgba(217, 255, 75, 0.14);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 0.94em;
+            font-weight: 700;
+        }
+
+        .foot {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 7px 12px;
+            border: 1px solid var(--line, rgba(242, 239, 233, 0.14));
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--soft);
+            font-family: "Golos Text", Arial, sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .chip b { color: var(--lime); font-weight: 700; }
+
+        .hand {
+            margin: 14px 0 0 2px;
+            color: var(--accent);
+            font-family: "Caveat", cursive;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+            transform: rotate(-2deg);
+            transform-origin: left center;
+        }
+
+        /* правая часть: заявка-пропуск */
+        .stage {
+            position: relative;
+            width: 372px;
+            height: 392px;
+            flex-shrink: 0;
+        }
+
+        .sun {
+            position: absolute;
+            top: 4px;
+            right: -34px;
+            width: 372px;
+            height: 372px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, rgba(21, 21, 21, 0.55) 1.4px, transparent 1.5px) 0 0 / 12px 12px,
+                linear-gradient(145deg, #ff8a58 0%, #ff5a36 48%, #e83f1d 100%);
+            box-shadow: 0 30px 80px rgba(255, 90, 54, 0.32);
+        }
+
+        .ticket {
+            position: absolute;
+            top: 46px;
+            left: 0;
+            width: 338px;
+            padding: 22px 22px 20px;
+            border: 1px solid rgba(242, 239, 233, 0.15);
+            border-radius: 22px;
+            background: linear-gradient(160deg, #232323 0%, #1a1a1a 100%);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transform: rotate(-3deg);
+        }
+
+        .ticket__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-family: "Golos Text", Arial, sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .ticket__num {
+            color: var(--text);
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+        }
+
+        .ticket__title {
+            margin: 0 0 10px;
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 0.95;
+            text-transform: uppercase;
+        }
+
+        .ticket__status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(217, 255, 75, 0.12);
+            color: var(--lime);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .ticket__status i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+        }
+
+        .ticket__rows {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .ticket__row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(242, 239, 233, 0.08);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .ticket__row span { color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-size: 10px; font-weight: 700; }
+        .ticket__row b { color: var(--text); font-weight: 600; }
+        .ticket__row b.is-orange { color: var(--accent); }
+
+        .ticket__bar {
+            height: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(242, 239, 233, 0.1);
+        }
+
+        .ticket__bar i {
+            display: block;
+            width: 64%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent), var(--lime));
+        }
+
+        .ticket__bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .ticket__bottom b { color: var(--lime); }
+
+        .ticket__chip {
+            position: absolute;
+            right: -2px;
+            bottom: 4px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: var(--lime);
+            color: var(--ink);
+            font-family: "Oswald", Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-transform: uppercase;
+            transform: rotate(3deg);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 8px;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+        }
+
+        .bottom b { color: var(--text); }
+        .bottom .url { color: var(--lime); font-family: "Oswald", Arial, sans-serif; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="grid" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="frame">
+        <header class="top">
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5v17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6.8 4.6h11.4l-2.5 4.3 2.5 4.3H6.8V4.6Z" fill="currentColor"/></svg>
+                </span>
+                <div>
+                    <div class="brand__name">NAVALNYCRAFT</div>
+                    <div class="brand__sub">Свободный мир</div>
+                </div>
+            </div>
+            <div class="top__pill"><i aria-hidden="true"></i>Заявки открыты <em>· Discord</em></div>
+        </header>
+
+        <main class="main">
+            <div class="copy">
+                <span class="kicker"><i aria-hidden="true"></i>Политический Minecraft-сервер <b>/</b> заявки</span>
+                <h1>
+                    <span>Заявка</span>
+                    <span class="line-2">на сервер</span>
+                </h1>
+                <p class="lead">
+                    Заполни анкету в канале <code>#заявки</code> — заявку примем уже сейчас, а после открытия
+                    сервера админ <strong>вручную добавит тебя в вайтлист</strong>. Останется скачать сборку и зайти в игру.
+                </p>
+                <div class="foot">
+                    <div class="chips">
+                        <span class="chip">Своя сборка модов</span>
+                        <span class="chip">Мир <b>8 000 × 8 000</b></span>
+                        <span class="chip">Java <b>1.21.1</b></span>
+                        <span class="chip">Бесплатно</span>
+                    </div>
+                </div>
+                <div class="hand">твой флаг. твой куб. твой мир.</div>
+            </div>
+
+            <div class="stage" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="ticket">
+                    <div class="ticket__top">
+                        <span>Пропуск на сервер</span>
+                        <span class="ticket__num">№ 001</span>
+                    </div>
+                    <div class="ticket__title">NAVALNYCRAFT</div>
+                    <div class="ticket__status"><i></i>На рассмотрении</div>
+                    <div class="ticket__rows">
+                        <div class="ticket__row"><span>Игрок</span><b>@nickname</b></div>
+                        <div class="ticket__row"><span>Канал</span><b class="is-orange">#заявки</b></div>
+                        <div class="ticket__row"><span>Вайтлист</span><b>после открытия</b></div>
+                    </div>
+                    <div class="ticket__bar"><i></i></div>
+                    <div class="ticket__bottom"><span>Java Edition · 1.21.1</span><b>IP — в Discord</b></div>
+                </div>
+                <div class="ticket__chip">Скоро открытие</div>
+            </div>
+        </main>
+
+        <footer class="bottom">
+            <span>Анкеты принимаем <b>только в Discord</b> — на сайте форм и личных кабинетов нет</span>
+            <span class="url">discord.gg/7t4kYtuPXP</span>
+        </footer>
+    </div>
+</body>
+</html>

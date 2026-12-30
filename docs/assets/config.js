@@ -5,14 +5,21 @@
  *   Пустая строка: API ищется на том же адресе, где открыт сайт
  *   (dotnet run → http://localhost:5080).
  *   Для статической версии на GitHub Pages укажите публичный HTTPS-адрес
- *   задеплоенного сервера, например: apiBase: 'https://navalniycraft.example.ru'
+ *   задеплоенного сервера, например: apiBase: 'https://api.navalnycraft.example.ru'
  *   Без него сайт работает на значениях из HTML, а ссылки ведут на дискорд ниже.
  *
  * discordUrl — необязательная ссылка на Discord для статической версии.
  *   Если пусто, берётся из appsettings.json → Server:DiscordUrl (через API).
  *   Если API недоступен, используется ссылка, прописанная в index.html.
+ *
+ * mapUrl — ссылка на живую карту мира (BlueMap), когда она появится.
+ *   Пример: mapUrl: 'https://map.navalnycraft.ru'
+ *   Пусто — в блоке «Карта сервера» показывается заглушка «Скоро».
+ *   Как только укажете адрес, карта встроится прямо в блок (iframe),
+ *   а заглушка и кнопка «Скоро» исчезнут.
  */
 window.NC_CONFIG = {
   apiBase: '',
-  discordUrl: ''
+  discordUrl: '',
+  mapUrl: ''
 };
