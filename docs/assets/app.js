@@ -219,6 +219,29 @@
     }
   }
 
+  /* ---------- Пауза анимаций вне экрана и в свёрнутой вкладке ---------- */
+
+  function initAnimationPause() {
+    if (reduceMotion) return;
+
+    const targets = $$('.hero, .ticker, .mapapp');
+    if (targets.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-anim-paused', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '80px 0px' }
+      );
+      targets.forEach((item) => observer.observe(item));
+    }
+
+    doc.addEventListener('visibilitychange', () => {
+      root.classList.toggle('is-anim-paused', doc.hidden);
+    });
+  }
+
   /* ---------- Мобильное меню ---------- */
 
   function initMobileNav() {
@@ -355,6 +378,7 @@
 
   bindCopyButtons();
   initServerMap();
+  initAnimationPause();
   initMobileNav();
   initHeaderScroll();
   initReveal();
